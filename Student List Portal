@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Search</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  #search { padding: 8px; width: 250px; margin-bottom: 10px; }
+  .student { padding: 8px; border: 1px solid #aaa; margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<h3>Student Live Search</h3>
+<input id="search" type="text" placeholder="Search...">
+
+<div id="list">
+  <div class="student">R001 - Alice</div>
+  <div class="student">R002 - Bob</div>
+  <div class="student">R003 - Charan</div>
+  <div class="student">R004 - Divya</div>
+  <div class="student">R005 - Esha</div>
+</div>
+
+<script>
+  document.getElementById("search").onkeyup = function () {
+    let value = this.value.toLowerCase();
+    document.querySelectorAll(".student").forEach(s => {
+      s.style.display = s.textContent.toLowerCase().includes(value) ? "" : "none";
+    });
+  };
+</script>
+
+</body>
+</html>
